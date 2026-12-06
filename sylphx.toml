@@ -7,16 +7,32 @@ default_env = "production"
 [ci]
 merge = "optimistic"
 
-[env.PROOF_CONFIGURATION]
-value = "two"
+[[services]]
+name = "api"
+instance_type = "micro"
+port = 8080
+public_networking = false
 
-[env.PROOF_SECRET]
-from_secret = "PROOF_SECRET"
+[services.build]
+strategy = "dockerfile"
+dockerfile = "cutover/api.Dockerfile"
+context = "."
+
+[services.health]
+mode = "http"
+path = "/healthz"
 
 [[services]]
 name = "web"
 instance_type = "micro"
+port = 8080
 public_networking = true
+connect_services = ["api"]
+
+[services.build]
+strategy = "dockerfile"
+dockerfile = "cutover/web.Dockerfile"
+context = "."
 
 [services.health]
 mode = "http"
