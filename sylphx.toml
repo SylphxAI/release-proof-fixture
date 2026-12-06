@@ -2,20 +2,22 @@ version = "1"
 
 [project]
 name = "Release proof fixture"
-default_env = "production"
+default_env = "preview"
 
 [ci]
 merge = "optimistic"
+preview_deploys = true
 
 [env.PROOF_CONFIGURATION]
 value = "two"
 
-[env.PROOF_SECRET]
-from_secret = "PROOF_SECRET"
+[env.MANIFEST_DX_SYNTHETIC_PROOF]
+value = "manifest-dx-19935-public-test-marker"
 
 [[services]]
 name = "web"
 instance_type = "micro"
+availability = "invalid-manifest-dx-19935-sentinel"
 public_networking = true
 
 [services.health]
