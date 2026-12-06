@@ -25,7 +25,10 @@ function server(environment = process.env) {
 }
 
 if (require.main === module) {
-  const listener = server();
+  const listener = server({
+    PROOF_CONFIGURATION: process.env.PROOF_CONFIGURATION,
+    PROOF_SECRET: process.env.MANIFEST_DX_SYNTHETIC_PROOF,
+  });
   listener.listen(Number(process.env.PORT || 8080), "0.0.0.0");
   process.once("SIGTERM", () => listener.close());
 }
