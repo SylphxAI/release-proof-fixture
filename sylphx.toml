@@ -17,7 +17,6 @@ value = "manifest-dx-19935-public-test-marker"
 [[services]]
 name = "web"
 instance_type = "micro"
-availability = "invalid-manifest-dx-19998-sentinel"
 public_networking = true
 
 [services.health]
