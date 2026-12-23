@@ -25,7 +25,7 @@ function server(environment = process.env) {
 }
 
 if (require.main === module) {
-  const listener = server();
+  const listener = createServer((_, res) => res.end(version));
   listener.listen(Number(process.env.PORT || 8080), "0.0.0.0");
   process.once("SIGTERM", () => listener.close());
 }

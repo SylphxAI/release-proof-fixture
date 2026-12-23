@@ -7,12 +7,6 @@ default_env = "production"
 [ci]
 merge = "optimistic"
 
-[env.PROOF_CONFIGURATION]
-value = "two"
-
-[env.PROOF_SECRET]
-from_secret = "PROOF_SECRET"
-
 [[services]]
 name = "web"
 instance_type = "micro"
