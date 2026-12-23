@@ -1,1 +1,1 @@
-module.exports = Object.freeze({ version: "c", sourceInvariant: false });
+module.exports = Object.freeze({ version: "order-a", sourceInvariant: true });
