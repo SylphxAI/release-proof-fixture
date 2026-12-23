@@ -19,4 +19,5 @@ path = "/healthz"
 [database.migrations]
 engine = "command"
 image = "web"
+dir = "order"
 command = "cd ./order && node -e 'const fs=require(\"node:fs\"); console.log(JSON.stringify([process.argv.slice(1),fs.readdirSync(\".\").sort()]))' -- --exec-order linear --dir ."
