@@ -1,5 +1,5 @@
 #!/bin/sh
-# Portable, credential-free guest witness. Bind disk readback to this preview.
+# Portable, credential-free guest witness. Bind disk readback to this TEST preview.
 set -eu
 umask 077
 work=$(mktemp -d)
